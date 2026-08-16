@@ -28,6 +28,85 @@
                 No--yes.*/
             #endregion
             #endregion
+            #region Part02
+            DeliveryCenter center = new DeliveryCenter();
+            //a)
+            Console.Write("Enter Tracking Code:");
+            string standardTrackingCode = Console.ReadLine();
+            Console.Write("Enter Description:");
+            string standardDescription = Console.ReadLine();
+            Console.Write("Enter Wight:");
+            decimal StandardWeight = decimal.Parse(Console.ReadLine());
+            Console.Write("Enter Delivery Fee:");
+            decimal StandardDeliveryFee = decimal.Parse(Console.ReadLine());
+            Console.Write("Enter City:");
+            string standardcity = Console.ReadLine();
+            Console.Write("Enter Street:");
+            string standardStreet = Console.ReadLine();
+            Console.Write("Enter Building Number:");
+            int standardBuildingNumber = int.Parse(Console.ReadLine());
+            StandardShipment standard = new StandardShipment(standardTrackingCode, standardDescription, StandardWeight, StandardDeliveryFee, new DeliveryAddress(standardcity, standardStreet, standardBuildingNumber));
+            //b)
+            Console.Write("Enter Tracking Code:");
+            string ExpressTrackingCode = Console.ReadLine();
+            Console.Write("Enter Description:");
+            string ExpressDescription = Console.ReadLine();
+            Console.Write("Enter Wight:");
+            decimal ExpressWeight = decimal.Parse(Console.ReadLine());
+            Console.Write("Enter Delivery Fee:");
+            decimal ExpressDeliveryFee = decimal.Parse(Console.ReadLine());
+            Console.Write("Enter City:");
+            string Expresscity = Console.ReadLine();
+            Console.Write("Enter Street:");
+            string ExpressStreet = Console.ReadLine();
+            Console.Write("Enter Buildng Number:");
+            int ExpressBuildingNumber = int.Parse(Console.ReadLine());
+            Console.Write("Enter Extra Fee:");
+            decimal ExpressExtraFee = decimal.Parse(Console.ReadLine());
+            ExpressShipment express = new ExpressShipment(ExpressTrackingCode, ExpressDescription, ExpressWeight, ExpressDeliveryFee, new DeliveryAddress(Expresscity, ExpressStreet, ExpressBuildingNumber), ExpressExtraFee);
+            //c)
+            Console.Write("Enter Tracking Code:");
+            string internationalTrackingCode = Console.ReadLine();
+            Console.Write("Enter Description:");
+            string internationalDescription = Console.ReadLine();
+            Console.Write("Enter Wight:");
+            decimal internationalWeight = decimal.Parse(Console.ReadLine());
+            Console.Write("Enter Delivery Fee:");
+            decimal internationalDeliveryFee = decimal.Parse(Console.ReadLine());
+            Console.Write("Enter City:");
+            string internationalcity = Console.ReadLine();
+            Console.Write("Enter Street:");
+            string internationalStreet = Console.ReadLine();
+            Console.Write("Enter Buildng Number:");
+            int internationalBuildingNumber = int.Parse(Console.ReadLine());
+            Console.Write("Enter Destination Country:");
+            string destination = Console.ReadLine();
+            Console.Write("Enter Customs Fee:");
+            decimal customsFee = decimal.Parse(Console.ReadLine());
+            InternationalShipment international = new InternationalShipment(internationalTrackingCode, internationalDescription, internationalWeight, internationalDeliveryFee, new(internationalcity, internationalStreet, internationalBuildingNumber), destination, customsFee);
+            //d)
+            center.AddShipment(standard);
+            center.AddShipment(express);
+            center.AddShipment(international);
+            //e)
+            center.PrintAllShipments();
+            //f)
+            center.PrintTrackingStatuses();
+            //g) 
+            center.PrintInsurance();
+            //h)
+            ITrackable[] itrackable = {standard, express,international};
+            foreach (ITrackable trackable in itrackable)
+            {
+                center.PrintShipment(trackable);
+            }
+            //i)
+            IInsurable []iinsurable = {standard, express,international};
+            foreach (IInsurable insurable in iinsurable)
+            { 
+                center.PrintInsurance(insurable);
+            }
+            #endregion
         }
     }
 }
