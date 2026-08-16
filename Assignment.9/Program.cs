@@ -16,6 +16,17 @@
                 instead of how it does it
             */
             #endregion
+            #region Question02
+            /*a)
+                -A class can only do a sigle inheritance but can implement multiple interfaces.
+                -In an interface we can only write a signiture of method or property and a default implemented method.
+                -Defaut access modifiers in an abstract class is private but in the interface is public.
+              b)
+                Use an interface when we want to do a contract that can be applied to unrelated class
+                or when we need to support multipule implementation of interfaces.
+              c)
+                No--yes.*/
+            #endregion
             #endregion
         }
     }
